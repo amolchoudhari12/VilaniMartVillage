@@ -1,0 +1,45 @@
+﻿@model VilaniMart.Models.LocalAreaData
+@{
+    ViewBag.Title = "CreateLocalArea";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>
+    CreateLocalArea</h2>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+
+    <fieldset>
+        <legend>LocalAreaData</legend>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Key)
+        </div>
+        <div class="editor-field">
+            @Html.DisplayFor(model => model.Key)
+            @Html.HiddenFor(model => model.Key)
+            @Html.ValidationMessageFor(model => model.Key)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.LocalAreaName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.LocalAreaName)
+            @Html.ValidationMessageFor(model => model.LocalAreaName)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.FileName)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.FileName) <span><b>.xml</b></span>
+            @Html.ValidationMessageFor(model => model.FileName)
+        </div>
+        <p>
+            <input type="submit" value="Create" />
+        </p>
+    </fieldset>
+}
+<div>
+    @Html.ActionLink("Back to List", "LocalAreas")
+</div>

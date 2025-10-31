@@ -1,0 +1,72 @@
+﻿@model IEnumerable<VilaniMart.Areas.Home.Models.RealEstateResults>
+@using VilaniMartVillage.Other;
+@foreach (var item in Model)
+{
+    
+    <div class="property-details-item poster property-listing-item ">
+        <h3 class="header" id="ts__poster_listings_header">
+            <div class="section-header">
+                @Html.ActionLink(@item.SchemeName.Trim() + " at " + @item.LocalArea, "../puneproperties/forsale/",
+     new { property = item.SEOUrl.ToSeoUrl(), id = item.PropertyID }, new
+            {
+                @target =
+                    "new"
+            })
+            </div>
+        </h3>
+        <img class="corner" src="@Url.Content("~/Content/Icons/corner.png")" alt=""/>
+        <div class="figure primary_listing_image">
+            <a href="@item.HeaderImageURL" title="@item.LocalArea">
+                <img src="@item.HeaderImageURL" width="180" height="150" alt="@item.SchemeName" /></a>
+        </div>
+        <ul class="full-listings">
+            <li>
+                @if (item.BedRooms != "")
+                {
+                    @item.BedRooms
+                }
+                else
+                {
+                    @item.PlotTypeDesc
+
+                }
+            </li>
+            <li>@item.SizeRange</li>
+            <li>@item.PriceRange</li>
+            <li>@item.LocalArea</li>
+        </ul>
+        <div class="button">
+            @Html.ActionLink("Details", "../PuneProperties/forsale/", new { property = item.SEOUrl.ToSeoUrl(), id = item.PropertyID }, new { @target = "new" })</div>
+    </div>
+}
+<br />
+@if (ViewBag.LocalAreaID > 0)
+{
+    <input type="hidden" id="areaInSearch" value="@ViewBag.LocalAreaID" />
+}
+@if (ViewBag.PageNumber != -1)
+{
+    string pageNumber = "ResultPage" + ViewBag.PageNumber;
+    int pageIndex = Convert.ToInt32(ViewBag.PageNumber) - 1;
+
+    <div  id="@pageNumber" class="pager">
+        <div id="loadingImage">
+        </div>
+        <div class="result-pager">
+            <div id="divpager" class="result-pager " onclick="LoadOtherProperties(@pageIndex)">
+                <span style="width: 100%;">Show More Results</span>
+            </div>
+        </div>
+    </div>
+    <br />
+}
+else
+{
+    <div class="clear-fix">
+    </div>
+    <br />
+    <br />
+    <hr />
+
+    @Html.Partial("AddRequirement", new VilaniMart.Areas.Home.Models.RequirementModel())
+}

@@ -1,0 +1,270 @@
+﻿@model VilaniMart.Models.RealEstateModel
+<br />
+<div class="">
+    @Html.HiddenFor(model => model.LocatorLatitude)
+    @Html.HiddenFor(model => model.LocatorLatitude)
+</div>
+<div class="">
+    @Html.HiddenFor(model => model.LocatorLongitude)
+    @Html.HiddenFor(model => model.LocatorLongitude)
+</div>
+<script type="text/javascript">
+    var map;
+    var geocoder;
+    var defaultPlace = "Pune, India";
+    var defaultLat = "18.52060426665753";
+    var defaultLong = "73.85667479449466";
+    var defaultInfoWindowContent = "Property in pune";
+    var polygoanArray = new Array();
+    var placeName; var placeLat; var placeLong; var isReadOnly; var propertyTitle;
+    var isByAddress; var isByLatLng; var infowindow; var infoWindowContent;
+
+    function initialize() {
+
+        initObjects();
+        if (isByAddress) {
+            initByAddress();
+        }
+        if (isByLatLng) {
+            initByLatLng();
+        }
+        createInfoWindow();
+        setDefaultMarker();
+
+        // showAddress("sortapwadi pune");
+    }
+
+    //Create info window for map
+    function createInfoWindow() {
+        infowindow = new google.maps.InfoWindow({
+            content: infoWindowContent
+        });
+    }
+    //initilize objects for map
+    function initObjects() {
+        
+        propertyTitle = $("#SchemeTitle").val();
+        isReadOnly = $("#isReadOnly").val();
+
+
+        placeLat = $("#LocatorLatitude").val();
+        placeLong = $("#LocatorLongitude").val();
+
+
+        isReadOnly = isReadOnly;
+        infoWindowContent = $("#SchemeTitle").html();
+
+        if (placeLat == undefined || placeLat == 0) {
+            placeLat = defaultLat;
+        }
+        if (placeLong == undefined || placeLong == 0) {
+            placeLong = defaultLong;
+        }
+
+
+        if (infoWindowContent == undefined || infoWindowContent.length == 0) {
+            infoWindowContent = propertyTitle;
+        }
+        if (placeLat != undefined && placeLong != undefined) {
+            isByLatLng = true; isByAddress = false;
+        }
+        else {
+            isByAddress = true; isByLatLng = false;
+        }
+    }
+    //initilize map by latitude and longetude
+    function initByLatLng() {
+        var myOptions = {
+            zoom: 18,
+            center: new google.maps.LatLng(placeLat, placeLong),
+            mapTypeId: google.maps.MapTypeId.SATELLITE,
+             zoomControl: true
+        }
+        map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);
+        map.setCenter(new google.maps.LatLng(placeLat, placeLong));
+    }
+
+    //init map by default address
+    function mapByThisAddress(thisAddress) {
+        var myOptions = {
+            zoom: 18,
+            center: new google.maps.LatLng(defaultLat, defaultLong),
+            mapTypeId: google.maps.MapTypeId.SATELLITE, 
+            zoomControl: true,
+        }
+        map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);
+        document.getElementById('LocatorLatitude').value = newMarker.position.lat();
+        document.getElementById('LocatorLongitude').value = newMarker.position.lng();
+        findLatLng(thisAddress);
+    }
+    //
+    function initByAddress() {
+
+        var myOptions = {
+            zoom: 15,
+            center: new google.maps.LatLng(defaultLat, defaultLat),
+            mapTypeId: google.maps.MapTypeId.SATELLITE
+        }
+
+        map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);
+        geocoder = new google.maps.Geocoder();
+
+        showAddress("Pune");
+    }
+
+
+    function showAddress(addressvalue) {
+        findLatLng(addressvalue);
+    }
+
+    function findLatLng(addressvalue) {
+        geocoder = new google.maps.Geocoder();
+        address = addressvalue;
+        geocoder.geocode({
+            'address': address,
+            'partialmatch': true
+        }, geocodeResult);
+    }
+    /* Set Markder */
+    function setDefaultMarker() {
+        var placeMarker = new google.maps.Marker({
+            position: new google.maps.LatLng(placeLat, placeLong),
+            map: map,
+            draggable: isReadOnly,
+            title: propertyTitle
+        });
+        google.maps.event.addListener(placeMarker, 'click', function () {
+            infowindow.open(map, placeMarker);
+        });
+
+        if (isReadOnly) {
+
+            google.maps.event.addListener(placeMarker, 'dragend', function (event) {
+
+                document.getElementById('LocatorLatitude').value = placeMarker.position.lat();
+                document.getElementById('LocatorLongitude').value = placeMarker.position.lng();
+                //alert(placeMarker.position.lat());
+                //alert(placeMarker.position.lng());
+                map.setCenter(placeMarker.getPosition());
+            });
+        }
+    }
+
+    function geocodeResult(results, status) {
+        if (status == 'OK' && results.length > 0) {
+            map.fitBounds(results[0].geometry.viewport);
+            var latLng = new google.maps.LatLng(results[0].geometry.location.lat(), results[0].geometry.location.lng());
+            var mapOptions = {
+                zoom: 13,
+                center: latLng
+            }
+            map.setOptions(mapOptions);
+            var newMarker = new google.maps.Marker({
+                position: latLng,
+                map: map,
+                draggable: isReadOnly
+            });
+            google.maps.event.addListener(newMarker, 'dragend', function (event) {
+
+                document.getElementById('LocatorLatitude').value = newMarker.position.lat();
+                document.getElementById('LocatorLongitude').value = newMarker.position.lng();
+                map.setCenter(newMarker.gLocatorLongitudetPosition());
+            });
+
+        } else {
+            alert("Geocode was not successful for the following reason: " + status);
+        }
+    }
+
+
+
+    function loadScript() {
+        var script = document.createElement("script");
+        script.type = "text/javascript";
+        script.src = "http://maps.googleapis.com/maps/api/js?key=AIzaSyA4XQ-T4Q1-s63ggeYawcdq7i0RNuhgA9M&sensor=false&language=en&callback=initialize";
+        document.body.appendChild(script);
+    }
+    window.onload = loadScript;
+
+    function refreshMap() {
+        //map.checkResize();
+        google.maps.event.trigger(map, 'resize')
+    }
+
+    function FindLocationByAddress() {
+        var address = $("#MapAddress").val();
+        findLatLng(address);
+    }
+
+    function ShowPlotArea() {
+        plotAreaSelected = new google.maps.Polygon({
+            paths: polygoanArray,
+            strokeColor: "#FF0000",
+            strokeOpacity: 0.8,
+            strokeWeight: 3,
+            fillColor: "#FF0000",
+            fillOpacity: 0.35
+        });
+
+        plotAreaSelected.setMap(map);
+        // Add a listener for the click event
+        google.maps.event.addListener(plotAreaSelected, 'click', showArrays);
+
+        infowindow = new google.maps.InfoWindow();
+    }
+    function showArrays(event) {
+
+        // Since this Polygon only has one path, we can call getPath()
+        // to return the MVCArray of LatLngs
+        var vertices = this.getPath();
+
+        var contentString = "<b>Bermuda Triangle Polygon</b><br />";
+        contentString += "Clicked Location: <br />" + event.latLng.lat() + "," + event.latLng.lng() + "<br />";
+
+        // Iterate over the vertices.
+        for (var i = 0; i < vertices.length; i++) {
+            var xy = vertices.getAt(i);
+            contentString += "<br />" + "Coordinate: " + i + "<br />" + xy.lat() + "," + xy.lng();
+        }
+
+        // Replace our Info Window's content and position
+        infowindow.setContent(contentString);
+        infowindow.setPosition(event.latLng);
+
+        infowindow.open(map);
+    }
+    function CreatPlotArea() {
+        SetPolygoanListener();
+    }
+    //
+    function SetPolygoanListener() {
+        google.maps.event.addListener(map, 'click', function (event) {
+            var marker = new google.maps.Marker({
+                position: event.latLng,
+                map: map,
+                title: 'Click to zoom',
+                icon: '../../Content/Icons/google_map_icon.png'
+            });
+            polygoanArray.push(event.latLng);
+        });
+    }
+
+    //
+</script>
+@*<input type="button" value="ShowPlotArea" onclick="CreatPlotArea()" />
+<input type="button" value="ShowPlotArea" onclick="ShowPlotArea()" />*@
+@if (Model != null)
+{
+    var mapWidth = "100%";
+    var mapHeight = "350" + "px";
+    var mapId = "map_canvas";
+    <div class="poster" style="padding: 10px">
+        <div id="@mapId" style="width:@mapWidth; height:@mapHeight" >
+        </div>
+    </div>
+}
+else
+{
+    <div id="map_canvas" style="width: 650px; height: 300px">
+    </div>
+}

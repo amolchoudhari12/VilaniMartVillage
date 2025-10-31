@@ -1,0 +1,44 @@
+﻿@model VilaniMart.Models.LocalAreaData
+@{
+    ViewBag.Title = "DeleteLocalArea";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>
+    DeleteLocalArea</h2>
+<h3>
+    Are you sure you want to de-activate this?</h3>
+<fieldset>
+    <legend>LocalAreaData</legend>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Key)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Key)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.LocalAreaName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.LocalAreaName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.FileName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.FileName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.IsActive)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.IsActive)
+    </div>
+</fieldset>
+@using (Html.BeginForm())
+{
+    <p>
+        <input type="submit" value="De-Activate" />
+        |
+        @Html.ActionLink("Back to List", "LocalAreas")
+    </p>
+}

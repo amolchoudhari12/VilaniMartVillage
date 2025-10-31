@@ -1,0 +1,22 @@
+﻿@model VilaniMart.Areas.ManageSchemes.Models.XMLInfoContainer
+@{
+    ViewBag.Title = "AddSchemeMoreDetails";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>
+    AddSchemeMoreDetails</h2>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+<script>
+    $(function () {
+        $("#tabs").tabs();
+    });
+</script>
+<p>
+  
+</p>
+
+@using (Html.BeginForm())
+{
+    @Html.Partial("AdditionalDetailsPartial", Model)
+}

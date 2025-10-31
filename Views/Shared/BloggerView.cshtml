@@ -1,0 +1,234 @@
+﻿@model VilaniMart.Models.PropertyPreviewSummary
+<style type="text/css">
+    div
+    {
+        font-family: Segoe UI;
+        font-size: 15px;
+    }
+    .header
+    {
+        border: 1px solid #CCC;
+        padding: 10px;
+        text-align: center;
+    }
+    .footer
+    {
+        border: 1px solid #CCC;
+        padding: 10px;
+        text-align: center;
+    }
+    .footer h4
+    {
+        width: auto;
+    }
+    
+    .header h1, h2, h3, h4, h5, p
+    {
+        margin: 1px;
+        padding: 0px;
+    }
+    
+    .scheme-details
+    {
+        margin-left: auto;
+        margin-right: auto;
+        padding: 10px;
+    }
+    .scheme-details strong
+    {
+        font-size: 15px;
+        height: 10px;
+    }
+    .scheme-details .block
+    {
+        float: left;
+        width: 48%;
+    }
+    .project-details
+    {
+        padding: 10px;
+    }
+    .project-amenities
+    {
+        padding: 5px 10px;
+    }
+    .project-amenities ul li
+    {
+        margin: 5px;
+        padding: 0;
+    }
+    .gallery-item
+    {
+        text-align: center;
+    }
+    .project-contact
+    {
+        width: 30%;
+        float: left;
+    }
+    .project-address
+    {
+        width: 65%;
+        float: left;
+    }
+    .project-web
+    {
+        clear: both;
+        width: 70%;
+        float: left;
+    }
+    .project-email
+    {
+        clear: both;
+        width: 30%;
+        float: left;
+    }
+</style>
+@Html.Hidden("PropertyId", @Model.PropertyPreview.PropertyID)
+<div>
+    <div class="header">
+        @{ var title = String.Format("{0} at {1} Pune", @Model.PropertyPreview.SchemeName, @Model.PropertyPreview.LocalAreaName);
+        }
+        <h1>
+            @title
+        </h1>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.PropertyPreview.SchemeName)
+        </div>
+        <div class="display-field">
+            @Html.DisplayFor(model => model.PropertyPreview.SchemeTitle)
+        </div>
+        <div class="cover-image">
+            <img src="@Model.PropertyPreview.CoverImage" alt="@Model.PropertyPreview.SchemeTitle"/>
+        </div>
+        <div class="project-contact">
+            <h3>
+                Contact
+            </h3>
+            <span>
+                @Html.DisplayFor(model => model.PropertyPreview.SchemeContact)</span>
+        </div>
+        <div class="project-address">
+            <h3>
+                Address
+            </h3>
+            @Html.DisplayFor(model => model.PropertyPreview.SchemeAddress)
+        </div>
+        <div style="clear: both;">
+        </div>
+    </div>
+    <div class="scheme-details">
+        <div class="block">
+            <strong>Email : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.SchemeEmail)
+        </div>
+        <div class="block">
+            <strong>Website : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.SchemeWebSite)
+        </div>
+        <div class="block">
+            <strong>Bedrooms : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.Bedrooms)
+        </div>
+        <div class="block">
+            <strong>Location : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.LocalAreaName)
+        </div>
+        <div class="block">
+            <strong>Price range : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.PriceRange)
+        </div>
+        <div class="block">
+            <strong>Area range : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.AreaRange)
+        </div>
+        <div class="block">
+            <strong>Possesion : </strong>
+            @Html.DisplayFor(model => model.PropertyPreview.Possession)
+        </div>
+    </div>
+    <div style="clear: both;">
+    </div>
+    <div class="project-details">
+        <div class="project-amenities">
+            <h3>
+                Scheme overview
+            </h3>
+            <p>@Html.DisplayFor(model => model.PropertyPreview.SchemeDescription)</p>
+        </div>
+        @foreach (var item in @Model.PropertyPreview.ListOfAdditionalDetails)
+        { 
+            <div class="project-amenities">
+                <h5>
+                    @item.Value</h5>
+                <ul>
+                    @foreach (var child in item.ListOfChilds)
+                    {
+                        <li>
+                            @child.Value
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+        <div class="project-amenities">
+            <h3>
+                About developer
+            </h3>
+            <p>@Html.DisplayFor(model => model.PropertyPreview.DeveloperDetails)</p>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="display-label">
+            <h2>@Html.DisplayFor(model => model.PropertyPreview.DeveloperName)</h2>
+        </div>
+        <div class="display-label">
+            <strong>Address</strong>
+            @Html.DisplayFor(model => model.PropertyPreview.DeveloperAddress)
+        </div>
+        <div class="display-label">
+            <strong>Contact:</strong>
+            @Html.DisplayFor(model => model.PropertyPreview.DeveloperContactNos)
+        </div>
+        <div class="display-label">
+            <strong>Website:</strong>
+            @Html.DisplayFor(model => model.PropertyPreview.DeveloperWebsite)
+        </div>
+        <div class="display-label">
+            <strong>Email:</strong>
+            @Html.DisplayFor(model => model.PropertyPreview.DeveloperEmail)
+        </div>
+    </div>
+    <div class="project-gallery">
+        @if (!String.IsNullOrEmpty(@Model.PropertyPreview.Image1))
+        {
+            <div class="gallery-item">
+                <img src="@Model.PropertyPreview.Image1" alt="@Model.PropertyPreview.SchemeTitle"/>
+            </div>
+        }
+        @if (!String.IsNullOrEmpty(@Model.PropertyPreview.Image2))
+        {
+            <div class="gallery-item">
+                <img src="@Model.PropertyPreview.Image2" alt="@Model.PropertyPreview.SchemeTitle"/>
+            </div>
+        }
+        @if (!String.IsNullOrEmpty(@Model.PropertyPreview.Image3))
+        {
+            <div class="gallery-item">
+                <img src="@Model.PropertyPreview.Image3" alt="@Model.PropertyPreview.SchemeTitle"/>
+            </div>
+        }
+        @if (!String.IsNullOrEmpty(@Model.PropertyPreview.Image4))
+        {
+            <div class="gallery-item">
+                <img src="@Model.PropertyPreview.Image4" alt="@Model.PropertyPreview.SchemeTitle"/>
+            </div>
+        }
+        @if (!String.IsNullOrEmpty(@Model.PropertyPreview.Image5))
+        {
+            <div class="gallery-item">
+                <img src="@Model.PropertyPreview.Image5" alt="@Model.PropertyPreview.SchemeTitle"/>
+            </div>
+        }
+    </div>
+</div>

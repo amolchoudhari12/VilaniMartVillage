@@ -1,0 +1,47 @@
+﻿@model VilaniMart.Areas.ManageSchemes.Models.XMLInfoContainer
+@Html.ValidationSummary(true)
+<span style="color: Orange"><i>Please enter additional information if any.....</i></span>
+<fieldset>
+    @Html.HiddenFor(model => model.PropertyID)
+    <div class="editor-label">
+        @Html.LabelFor(model => model.SEOUrlToEdit)
+    </div>
+    <div class="editor-field">
+        @Html.TextAreaFor(model => model.SEOUrlToEdit, new { style = "width:100%; height:50px" })
+        @Html.ValidationMessageFor(model => model.SEOUrlToEdit)
+    </div>
+    <hr />
+    <div id="tabs">
+        <ul>
+            @for (int i = 0; i < Model.ListOfXMLParentChilds.Count; i++)
+            {
+                string tabsID = (i + 1).ToString();
+              
+                <li><a href="#@tabsID">@tabsID</a></li>
+               
+            }
+        </ul>
+        @for (int i = 0; i < Model.ListOfXMLParentChilds.Count; i++)
+        {
+
+
+            string tabsID = (i + 1).ToString();
+              
+               
+            <div id="@tabsID">
+                @Html.EditorFor(model => model.ListOfXMLParentChilds[i].ParentName)
+                <br />
+                @for (int j = 0; j < Model.ListOfXMLParentChilds[i].ListOfValues.Count; j++)
+                { <span style="margin-left: 50px">@Html.EditorFor(model => model.ListOfXMLParentChilds[i].ListOfValues[j])</span>
+                    <br />
+                }
+            </div>
+          
+        
+
+        }
+    </div>
+    <p>
+        <input type="submit" value="Save" />
+    </p>
+</fieldset>

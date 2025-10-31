@@ -1,0 +1,7 @@
+﻿@{
+    ViewBag.Title = "ContactSuccess";
+    Layout = "~/Views/Shared/_VilaniMartLayout.cshtml";
+}
+<h2>
+    @TempData["Message"]
+</h2>

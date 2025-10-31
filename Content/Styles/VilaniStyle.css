@@ -1,0 +1,667 @@
+﻿.similart-properties
+{
+    width: 48%;
+    margin: 5px;
+    float: left;
+}
+.similart-properties h5
+{
+    color: Black;
+    text-align: left;
+    margin-left: 5px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.similart-properties ul
+{
+    list-style-type: square;
+}
+.similart-properties ul li
+{
+    float: left;
+    width: 100%;
+    margin-left: -30px;
+    font-size: 15px;
+    color: Gray;
+}
+.footer
+{
+    clear: both;
+    background-position: center center;
+    background-image: url('../Icons/footer1.png');
+    background-repeat: repeat;
+}
+.home-image
+{
+    width: 108%;
+    height: 94%;
+}
+.scheme-name
+{
+    color: #ff9933;
+}
+#headertopmenu
+{
+    border-bottom: 1px solid #162F50;
+    clear: both;
+    height: 30px;
+    background: url('../Icons/bg_menu.png') repeat-x scroll center top #638CC6;
+}
+.result-pager
+{
+    background-color: #ffc40d !important;
+    height: 40px;
+    color: white;
+    text-align: center;
+    font-size: 25px;
+    font-weight: lighter;
+}
+input[type="button"]
+{
+    background: #E23300 !important;
+    color: White;
+    font-size: 15px;
+}
+.footer-section
+{
+    float: left;
+    color: White;
+}
+.about-us
+{
+    width: 20%;
+}
+
+.project-urls
+{
+    width: 29%;
+    float: left;
+}
+.property-url
+{
+    width: 50%;
+}
+
+.copyrights
+{
+    width: 100%;
+    float: left;
+    font-size: 18px;
+    margin-top: 35px;
+    color: #E5E5E5 !important;
+}
+.social-link
+{
+    margin-top: 10px;
+}
+.thank-you
+{
+    width: 100%;
+    float: left;
+    font-size: 18px;
+    color: #b91d47 !important;
+}
+.footer-section ul li a
+{
+    text-decoration: none;
+}
+.footer-section ul li
+{
+    padding: 0px;
+    font-size: 17px;
+    width: 100%;
+    float: left;
+    list-style: none;
+    color: #EEE;
+    text-align: left;
+}
+.arrow-right
+{
+    background-image: url('../Icons/arrow_right.png');
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#DivSearch
+{
+    margin: 5px 0px;
+    width: 25%;
+    height: 40px;
+    background: #ffc40d !important;
+    float: left;
+    margin-left: 10px;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    vertical-align: middle;
+}
+.home-search
+{
+    width: 100%;
+    height: 50px;
+    padding: 5px 0px;
+    margin-bottom: 10px;
+    float: left;
+}
+#ResultPage
+{
+    float: left;
+    margin: 15px 0;
+}
+.primary_listing_image
+{
+    min-height: 150px;
+}
+#LocalArea
+{
+    margin: 5px 0px;
+    width: 350px;
+    height: 39px;
+    float: left;
+    font-size: 20px;
+}
+.annoucement a
+{
+    width: 20px;
+    height: 100px;
+    font-size: 100%;
+}
+.annoucement
+{
+    font-family: 'Segoe UI Light' , 'Open Sans' , Verdana, Arial, Helvetica, sans-serif;
+    font-weight: 200;
+    letter-spacing: 0.00em;
+    font-smooth: always;
+    color: #000000;
+}
+.hidden
+{
+    display: none;
+}
+.annoucement-section
+{
+    margin-left: 10px;
+    width: 25%;
+    float: left;
+    height: 292px;
+}
+.pager
+{
+    clear: both;
+}
+.divSection
+{
+    border: 1px solid gray;
+    width: 100%;
+    margin: 10px;
+}
+.overview
+{
+    height: 185px;
+    width: 98%;
+    margin-left: 0px;
+    font-size: 15px;
+}
+.overview ul
+{
+    margin: 0px;
+}
+.overview li
+{
+    font-weight: lighter;
+}
+.overview a
+{
+    color: Black;
+    height: 35px;
+}
+.right-content
+{
+    width: auto;
+    float: right;
+}
+.left-content, .right-content
+{
+    float: left;
+    margin-right: 15px;
+}
+h2, h3, h4, h5, p
+{
+    margin: 0px;
+    font-weight: lighter;
+}
+.project-address
+{
+    width: 28%;
+    float: left;
+    margin: 0px 2px;
+    height: 300px;
+}
+
+#developer-details p
+{
+    font-weight: lighter;
+    text-align: left;
+}
+#developer-details
+{
+    width: 100%;
+    height: 135px;
+    float: left;
+    padding: 10px 5px;
+}
+.property-preview-item h3
+{
+    background: #2D89EF !important;
+    font-size: 16pt;
+    line-height: 27pt;
+    width: 80%;
+}
+.section-header
+{
+    margin-top: 5px;
+}
+.property-listing-item h3
+{
+    width: 108%;
+    background: #00a300 !important;
+    font-size: 11pt;
+    line-height: 12pt;
+}
+.property-details-item h3
+{
+    border: 1px solid #CCC;
+    margin-left: -10px;
+    margin-top: 5px;
+    font-weight: 173;
+    letter-spacing: 0.01em;
+    font-smooth: always;
+    color: white;
+    height: 40px;
+}
+.property-details-item ul
+{
+    maring: 0px;
+}
+.property-details h1
+{
+    font-size: 28px;
+    font-weight: lighter;
+}
+
+.corner
+{
+    margin-left: -7px;
+    margin-top: 51px;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+#project-cover-image
+{
+    width: 70%;
+    height: 100%;
+}
+.cover-detail-image
+{
+    width: 99%;
+    height: 99%;
+}
+.local-listing-link
+{
+    float: left;
+    width: 28%;
+    margin-left: 10px;
+    height: 428px;
+}
+.item
+{
+    width: 220px;
+    margin: 10px;
+    float: left;
+    padding: 5px;
+}
+.item h3
+{
+    font-family: 'Segoe UI Light' , 'Open Sans' , Verdana, Arial, Helvetica, sans-serif;
+    font-weight: 200;
+    font-size: 20pt;
+    letter-spacing: 0.01em;
+    line-height: 24pt;
+    font-smooth: always;
+    color: black;
+}
+.property-details-item
+{
+    width: 220px;
+    margin: 10px;
+    float: left;
+    padding: 5px;
+}
+.property-details-item .button
+{
+    float: right;
+    padding: 5px;
+    background: #638CC6 !important;
+    color: White;
+}
+.property-details-item .button a
+{
+    text-decoration: none;
+    color: White;
+}
+.property-details-item p
+{
+    font-size: 18px;
+    margin: 5px;
+    padding: 0 10px;
+    font-weight: lighter;
+}
+.property-details-item h3
+{
+    text-align: center;
+}
+.property-details-item ul
+{
+    margin-left: 25px;
+    padding: 0px;
+}
+.property-details-item ul li
+{
+    font-size: 15px;
+    font-weight: normal;
+    list-style-image: url('../Images/list-icon.png');
+    margin: 10px;
+}
+.cover
+{
+    float: left;
+}
+.property-address
+{
+    width: 28%;
+    height: 100%;
+    margin-left: 10px;
+}
+.cover-details
+{
+    height: 300px;
+    margin: 5px 0px;
+}
+.header
+{
+    margin: 0px;
+    padding: 0px;
+    font-size: 20px;
+    font-weight: normal;
+}
+.subheader
+{
+    margin: 0px;
+    padding: 0px;
+    font-size: 18px;
+    font-weight: normal;
+}
+.header a
+{
+    font-size: 17px;
+    line-height: 10pt;
+    color: White;
+}
+.cover
+{
+}
+.lft_sp_list
+{
+    width: 98%;
+    padding: 10px 30px;
+}
+.lft_sp_list li
+{
+    margin: 5px 0px;
+}
+.rgt_sp_list
+{
+    width: 98%;
+    padding: 10px 30px;
+}
+
+.cover-header
+{
+    z-index: 1;
+}
+.cover-image
+{
+    float: left;
+}
+.just-launched
+{
+    height: 292px;
+    width: 73%;
+    float: left;
+}
+.just-launched h2
+{
+    width: 104%;
+}
+.local-listing
+{
+    width: 210px;
+    height: 350px;
+    float: left;
+    margin: 5px 15px;
+}
+.figure
+{
+    margin-left: 10px;
+}
+.posters
+{
+    width: 960px;
+    margin: 0 auto;
+    padding: 10px 0 80px 0;
+    text-align: left;
+    clear: left;
+}
+.posters .poster
+{
+    float: left;
+    margin: 0 30px 20px 0;
+    padding: 14px 8px;
+}
+.poster
+{
+    position: relative;
+    padding: 5px 2px;
+    background-color: white;
+    border: 1px solid #CCC;
+    text-align: left;
+    color: #444;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    -webkit-box-shadow: 0 0 5px #cecece;
+    -moz-box-shadow: 0 0 5px #cecece;
+    box-shadow: 0 0 5px #cecece;
+}
+.gallery-image
+{
+    margin: 5px;
+    padding: 5px;
+}
+.poster > h2
+{
+    position: relative;
+    left: -15px;
+    height: 35px;
+    margin-bottom: 15px;
+    padding-top: 1px;
+    background-color: #6BA6C9;
+    background-image: -webkit-gradient(linear,left center,right center,color-stop(0,#5891AB),color-stop(0.03,#6BA6C9));
+    background-image: -moz-linear-gradient(left center,#5891AB 0,#6BA6C9 3%);
+    border: 1px solid transparent;
+    border-bottom-color: #4281B0;
+    text-indent: 20px;
+    color: white;
+    font-size: 19px;
+    line-height: 36px;
+    white-space: nowrap;
+    text-shadow: 1px 1px 0 #4281B0;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    z-index: 1;
+}
+.local-listing h2
+{
+    width: 225px;
+}
+.poster h2::before
+{
+    content: "";
+    position: absolute;
+    display: block;
+    width: 12px;
+    height: 4px;
+    left: 0;
+    bottom: -4px;
+    background-color: #386B84;
+    background-image: -webkit-gradient(linear,left center,right center,color-stop(0,#192F4F),color-stop(1,#438198));
+    background-image: -moz-linear-gradient(left center,#192F4F 0,#438198 100%);
+    -moz-border-radius: 0 0 0 8px;
+    -webkit-border-radius: 0 0 0 8px;
+    border-radius: 0 0 0 8px;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    z-index: -1;
+}
+.poster.listings > figure
+{
+    width: 286px;
+    height: 215px;
+    margin-top: -15px;
+    margin-left: -3px;
+    overflow: hidden;
+    text-align: center;
+}
+textarea
+{
+    height: 150px;
+    width: 325px;
+}
+input[type="text"], input[type="search"], input[type="password"]
+{
+    font-size: 12px;
+    height: 35px;
+    width: 325px;
+}
+input[type="text"], input[type="search"], input[type="password"], textarea
+{
+    padding: 0;
+    background-color: #F8F8F8;
+    border: 1px solid #CCC;
+    text-indent: 5px;
+    -webkit-box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    -moz-box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    -webkit-transition: all .2s ease-in-out 0s;
+    -moz-transition: all .2s ease-in-out 0s;
+    -ms-transition: all .2s ease-in-out 0s;
+    transition: all .2s ease-in-out 0s;
+}
+.posters header
+{
+    position: relative;
+    width: 944px;
+    height: 32px;
+    margin: 0 auto;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 32px;
+    color: #444;
+    text-shadow: 0 1px 1px white;
+}
+
+
+/*Annoucement*/
+#sponsorBlock
+{
+    background-position: center;
+    height: 300px;
+    background-image: url('../Icons/MrVila.png');
+    background-repeat: no-repeat;
+}
+.annoucement-message
+{
+    color: #b91d47 !important;
+    text-align: center;
+}
+#property-address .alignCenter
+{
+    text-align: center;
+}
+#property-address
+{
+    padding: 0px 10px;
+}
+#developer-details h2
+{
+    font-size: 17px;
+}
+
+
+/*S3slider*/
+#s3slider
+{
+    width: 100%; /* important to be same as image width */
+    height: 301px; /* important to be same as image height */
+    position: relative; /* important */
+    overflow: hidden; /* important */
+    float: left;
+    left: -37px;
+    top: -15px;
+}
+
+
+#s3sliderContent
+{
+    width: 650px; /* important to be same as image width or wider */
+    position: absolute; /* important */
+    top: 0; /* important */
+    margin-left: 0; /* important */
+}
+
+.s3sliderImage
+{
+    float: left; /* important */
+    position: relative; /* important */
+    display: none; /* important */
+}
+
+.s3sliderImage span
+{
+    position: absolute; /* important */
+    left: 0;
+    font: 15px/18px 'Segoe UI Light' , 'Open Sans' , Verdana, Arial, Helvetica, sans-serif;
+    padding: 10px 13px;
+    width: 102%;
+    background-color: #000;
+    filter: alpha(opacity=70); /* here you can set the opacity of box with text */
+    -moz-opacity: 0.7; /* here you can set the opacity of box with text */
+    -khtml-opacity: 0.7; /* here you can set the opacity of box with text */
+    opacity: 0.7; /* here you can set the opacity of box with text */
+    color: #fff;
+    display: none; /* important */
+    top: 0; /*         if you put top: 0;  -> the box with text will be shown                                  at the top of the image         if you put bottom: 0;  -> the box with text will be shown                                  at the bottom of the image     */
+}
+#s3slider ul li
+{
+    list-style-type: none;
+}
+.clear
+{
+    clear: both;
+}

@@ -1,0 +1,11 @@
+﻿@model List<VilaniMart.Areas.Home.Models.RealEstateResults>
+
+@{
+    ViewBag.Title = "SearchArea";
+    Layout = "~/Views/Shared/_VilaniMartLayout.cshtml";
+}
+
+<h1>Properties in  Area : @ViewBag.AreaName</h1>
+
+@{Html.RenderPartial("PropertyResults", Model);}
+

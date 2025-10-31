@@ -1,0 +1,279 @@
+﻿@model VilaniMart.Models.RealEstateModel
+@{
+    ViewBag.Title = "EditSchemeDetails";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<link href="../../../../Content/VilaniStyle.css" rel="stylesheet" type="text/css" />
+<h2>
+    EditSchemeDetails</h2>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.PropertyID)
+    @Html.HiddenFor(model => model.PropertyType)
+    @Html.HiddenFor(model => model.XMLFileName)
+    @Html.HiddenFor(model => model.LocalAreaName)
+    @Html.HiddenFor(model => model.SEOUrl)
+    @Html.ValidationSummary(true)
+
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeLocation)
+                </td>
+                <td>
+                    @Html.DropDownList("SchemeLocation", Model.LocalAreas)
+                    @Html.ValidationMessageFor(model => model.SchemeLocation)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeName)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeName)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeName)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeTitle)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeTitle)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeTitle)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeDescription)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeDescription)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeDescription)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeAddress)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeAddress)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeAddress)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeContact)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeContact)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeContact)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeEmail)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeEmail)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeEmail)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeWebSite)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeWebSite)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeWebSite)
+                </td>
+            </tr>
+            @*  <tr>
+            <td>
+                @Html.LabelFor(model => model.Bathrooms)
+            </td>
+            <td>
+                @Html.TextBoxFor(model => model.Bathrooms)
+            </td>
+            <td>@Html.ValidationMessageFor(model => model.Bathrooms)
+            </td>
+        </tr>*@
+        </table>
+    </div>
+    <div class="divSection">
+        <table>
+            <tr>
+                @if (Model.PropertyType + 1 != 4)
+                {
+                    <td>
+                        @Html.LabelFor(model => model.Bedrooms)
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.Bedrooms)
+                        @Html.ValidationMessageFor(model => model.Bedrooms)
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        @Html.LabelFor(model => model.PlotTypeDesc)
+                    </td>
+                    <td>
+                        @Html.TextBoxFor(model => model.PlotTypeDesc)
+                        @Html.ValidationMessageFor(model => model.PlotTypeDesc)
+                    </td>
+                }
+                <td>
+                    @Html.LabelFor(model => model.Possession)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Possession)
+                    <br />@Html.ValidationMessageFor(model => model.Possession)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.PriceRange)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.PriceRange)
+                    <br />@Html.ValidationMessageFor(model => model.PriceRange)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.AreaRange)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.AreaRange)
+                    <br />@Html.ValidationMessageFor(model => model.AreaRange)
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperName)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperName)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperName)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperContactNos)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperContactNos)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperContactNos)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperAddress)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.DeveloperAddress)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperAddress)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperDetails)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.DeveloperDetails)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperDetails)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperEmail)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperEmail)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperEmail)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperWebsite)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperWebsite)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperWebsite)
+                </td>
+            </tr>
+        </table>
+    </div> 
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.CoverImage) (Your flickr a tag)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.CoverImage)
+                    <br />@Html.ValidationMessageFor(model => model.CoverImage)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.Image1)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Image1)
+                    <br />@Html.ValidationMessageFor(model => model.Image1)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.Image2)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Image2)
+                    <br />@Html.ValidationMessageFor(model => model.Image2)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.Image3)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Image3)
+                    <br />@Html.ValidationMessageFor(model => model.Image3)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.Image4)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Image4)
+                    <br />@Html.ValidationMessageFor(model => model.Image4)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.IsFeatured)
+                </td>
+                <td>
+                    @Html.CheckBoxFor(model => model.IsFeatured)
+                    <br />@Html.ValidationMessageFor(model => model.IsFeatured)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.IsNewlyLounched)
+                </td>
+                <td>
+                    @Html.CheckBoxFor(model => model.IsNewlyLounched)
+                    <br />@Html.ValidationMessageFor(model => model.IsNewlyLounched)
+                </td>
+            </tr>
+        </table>
+    </div>
+    <input type="text" id="MapAddress" />  <input type="button" value="Locate place"
+        onclick="FindLocationByAddress()" />
+    @Html.Partial("GoogleAddressMap", Model)
+    <p>
+        <input type="submit" value="Save and Continue..." />
+    </p>
+ 
+}
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

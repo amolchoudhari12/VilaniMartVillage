@@ -1,0 +1,63 @@
+﻿@model VilaniMart.Models.PropertyPreviewSummary
+@{
+    ViewBag.Title = @Model.SEOPage.Title;
+    Layout = "~/Views/Shared/_VilaniMartLayout.cshtml";
+}
+<script src="@Url.Content("~/Content/Scripts/Masonry.js")" type="text/javascript"></script>
+<script src="@Url.Content("~/Content/Scripts/s3Slider.js")" type="text/javascript"></script>
+<style type="text/css">
+    .tableCell1
+    {
+        width: 12%;
+        padding: 0px 0px 0px 25px;
+    }
+    .tableCell2
+    {
+        width: 20%;
+        padding: 5px;
+    }
+    .tableCell3
+    {
+        width: 15%;
+        padding: 0px 0px 0px 25px;
+    }
+    .tableCell4
+    {
+        width: 40%;
+        padding: 5px;
+    }
+    table td
+    {
+        font-weight: lighter;
+    }
+    .pitem
+    {
+        width: 294px;
+    }
+</style>
+@Html.Partial("PropertyPreviewPage1", Model.PropertyPreview)<div style="clear: left;">
+    @Html.Partial("GoogleAddressMap", Model.PropertyPreview)
+</div>
+<div style="clear: left;">
+</div>
+<div style="">
+    @if (Model.SimilarPropertiesInLocalArea != null)
+    {
+
+        <div class="similart-properties poster" style="margin-right: 10px;">
+            <h5>
+                Properties in @Model.PropertyPreview.LocalAreaName
+            </h5>
+            @Html.Partial("SEOUrls", Model.SimilarPropertiesInLocalArea)
+        </div>
+    }
+    @if (Model.SimilarPropertiesInCity != null)
+    {
+        <div class="similart-properties poster">
+            <h5>
+                Properties in Pune
+            </h5>
+            @Html.Partial("SEOUrls", Model.SimilarPropertiesInCity)
+        </div>
+    }
+</div>

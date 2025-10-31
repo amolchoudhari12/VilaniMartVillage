@@ -1,0 +1,242 @@
+﻿@model VilaniMart.Models.RealEstateModel
+@using VilaniMartVillage.Other;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<link href="../../Content/Styles/VilaniStyle.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    function SetPropertyType(contronName) {
+        alert(("#RealEstateModel_PropertyType :selected").text());
+    }
+    function checkit(selectObj) {
+        var idx = selectObj.selectedIndex;
+        var id = parseInt(idx) + 1;
+        $("#PropertyType").val(id);
+
+
+        var idOfSelcectEleme = $(selectObj).attr("id");
+        if ($("#" + idOfSelcectEleme + " :selected").text() == "Plot") { // if proeprty type is plotting
+            $(".plotdesc").show();
+            $(".bed").hide();
+        }
+        else {
+            $(".plotdesc").hide();
+            $(".bed").show();
+        }
+    }
+
+
+    $(document).ready(function () {
+
+        $("#PropertyType").val(1);
+
+        $(".plotdesc").hide();
+    });
+
+</script>
+<style>
+    .plotdesc
+    {
+    }
+    .bed
+    {
+    }
+</style>
+<h2>
+    Scheme Details
+</h2>
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeLocation)
+                </td>
+                <td>
+                    @Html.DropDownList("SchemeLocation", Model.LocalAreas)
+                    @Html.ValidationMessageFor(model => model.SchemeLocation)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeName)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeName)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeName)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeTitle)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeTitle)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeTitle)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeDescription)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeDescription)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeDescription)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeAddress)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeAddress)<br />
+                    @Html.ValidationMessageFor(model => model.SchemeAddress)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeContact)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.SchemeContact)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeContact)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.SchemeEmail)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeEmail)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeEmail)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.SchemeWebSite)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.SchemeWebSite)
+                    <br />
+                    @Html.ValidationMessageFor(model => model.SchemeWebSite)
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.PropertyType)
+                </td>
+                <td colspan="3">
+                    @Html.DropDownList("RealEstateModel.PropertyType", (SelectList)ViewBag.PropertyTypeID, new { onchange = "checkit(this)" })
+                    @Html.HiddenFor(model => model.PropertyType)
+                </td>
+            </tr>
+            <tr>
+                <td class="bed">
+                    @Html.LabelFor(model => model.Bedrooms)
+                </td>
+                <td class="bed">
+                    @Html.TextBoxFor(model => model.Bedrooms)
+                    <br />
+                    - e.g. 2BHK , 3BHK and 4BHK
+                    @Html.ValidationMessageFor(model => model.Bedrooms)
+                </td>
+                <td class="plotdesc">
+                    @Html.LabelFor(model => model.PlotTypeDesc)
+                </td>
+                <td class="plotdesc">
+                    @Html.TextBoxFor(model => model.PlotTypeDesc)
+                    @Html.ValidationMessageFor(model => model.PlotTypeDesc)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.Possession)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.Possession)
+                    <br />@Html.ValidationMessageFor(model => model.Possession)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.PriceRange)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.PriceRange)
+                    <br />
+                    - e.g. 50 Lakh to 80 Lakh
+                    <br />@Html.ValidationMessageFor(model => model.PriceRange)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.AreaRange)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.AreaRange)
+                    <br />
+                    - e.g. 1200 Sqft to 1500 Sqft
+                    <br />@Html.ValidationMessageFor(model => model.AreaRange)
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="divSection">
+        <table>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperName)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperName)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperName)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperContactNos)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperContactNos)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperContactNos)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.Label("Developer office address")
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.DeveloperAddress)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperAddress)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperDetails)
+                </td>
+                <td>
+                    @Html.TextAreaFor(model => model.DeveloperDetails)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperDetails)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperEmail)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperEmail)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperEmail)
+                </td>
+                <td>
+                    @Html.LabelFor(model => model.DeveloperWebsite)
+                </td>
+                <td>
+                    @Html.TextBoxFor(model => model.DeveloperWebsite)
+                    <br />@Html.ValidationMessageFor(model => model.DeveloperWebsite)
+                </td>
+            </tr>
+        </table>
+    </div> 
+@* set this property to set google map in read only and modification mode *@
+    <input type="hidden" id="isReadOnly" value="false" />
+    <input type="text" id="MapAddress" />  <input type="button" value="Locate place"
+        onclick="FindLocationByAddress()" />
+@*------------------------------------------------------------------------*@
+    @Html.Partial("GoogleAddressMap", Model)
+    <p>
+        <input type="submit" value="Next" />
+    </p>
+}

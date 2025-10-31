@@ -1,0 +1,86 @@
+﻿@model IEnumerable<VilaniMart.Areas.Home.Models.RequirementModel>
+@{
+    ViewBag.Title = "All Requirements";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('#requirementList').dataTable({
+            "bScrollCollapse": false,
+            "language": {
+                "sEmptyTable": "No Requirements posted yet!"
+            }
+        });
+
+    });
+</script>
+<h2>
+    All Posted Requirements</h2>
+<div class="table-list" style="margin-top: 5px; width: 99.2% !important;">
+    <div id="requirementListDIV" class="dataTables_wrapper">
+        <table id="requirementList" cellpadding="2" border="0px">
+            <thead>
+                <tr>
+                    <th width="10%" aling="center">
+                    </th>
+                    <th width="30%" aling="center">
+                    </th>
+                    <th width="30%" aling="center">
+                    </th>
+                    <th width="20%" aling="center">
+                    </th>
+                    <th width="30%" aling="center">
+                    </th>
+                    <th width="20%" aling="center">
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LocalAreaID)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LocalAreaName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.RequirementText)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Mobile)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PropertyType)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LocalAreaID)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LocalAreaName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RequirementText)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Mobile)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.PropertyType)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

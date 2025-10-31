@@ -1,0 +1,112 @@
+﻿@model VilaniMartVillage.Models.ImageModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<script src="../../Scripts/jquery.validate.min.js"></script>
+<script src="../../Scripts/jquery.validate.unobtrusive.min.js"></script>
+<h1>
+    Images Uploading</h1>
+<h2>@ViewBag.Message</h2>
+<h3 style="color: Red">@ViewBag.Error</h3>
+<br />
+<form method="post" action="/Image/Upload" enctype="multipart/form-data">
+<input type="hidden" value="@Model.PropertyID" name="PropertyID" />
+<table>
+    <tr>
+        <td>
+            Cover Image <span style="color: Red">*</span>
+        </td>
+        <td>
+            <input type="file" name="CoverImage">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image1<span style="color: Red">*</span>
+        </td>
+        <td>
+            <input type="file" name="Image1">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image2
+        </td>
+        <td>
+            <input type="file" name="Image2">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image3
+        </td>
+        <td>
+            <input type="file" name="Image3">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image4
+        </td>
+        <td>
+            <input type="file" name="Image4">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image5
+        </td>
+        <td>
+            <input type="file" name="Image5">
+        </td>
+    </tr>
+     <tr>
+        <td>
+            Image6
+        </td>
+        <td>
+            <input type="file" name="Image6">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image7
+        </td>
+        <td>
+            <input type="file" name="Image7">
+        </td>
+    </tr>
+     <tr>
+        <td>
+            Image8
+        </td>
+        <td>
+            <input type="file" name="Image8">
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Image9
+        </td>
+        <td>
+            <input type="file" name="Image9">
+        </td>
+    </tr>
+      <tr>
+        <td>
+            Image10
+        </td>
+        <td>
+            <input type="file" name="Image10">
+        </td>
+    </tr>
+    <tr>
+        <td>
+        </td>
+        <td>
+            <input type="submit" value="Save Images">
+        </td>
+    </tr>
+</table>
+</form>

@@ -1,0 +1,64 @@
+﻿@model VilaniMartVillage.Models.ContactUs
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_VilaniMartLayout.cshtml";
+}
+<script type="text/javascript">
+    function ShowLoading() {
+        $("#loadingImage").html("<img src='../../Content/Icons/ajax-loader.gif'>");
+    }
+
+    function OnSuccess(data) {
+
+        $("#btnSave").hide();
+        $("#loadingImage").html(data.Message);
+    }
+  
+
+
+</script>
+<h1>
+    Contact Us
+</h1>
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+@using (Ajax.BeginForm("Index", "ContactUs", new AjaxOptions { OnSuccess = "OnSuccess", OnBegin = "ShowLoading" }))
+{
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <legend>ContactUs</legend>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Name)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Name)
+            @Html.ValidationMessageFor(model => model.Name)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Email)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Email)
+            @Html.ValidationMessageFor(model => model.Email)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Mobile)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Mobile)
+            @Html.ValidationMessageFor(model => model.Mobile)
+        </div>
+        <div class="editor-label">
+            @Html.LabelFor(model => model.Message)
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Message)
+            @Html.ValidationMessageFor(model => model.Message)
+        </div>
+        <p>
+            <input id="btnSave" type="submit" value="Send" />
+            <div id="loadingImage">
+            </div>
+        </p>
+    </fieldset>
+}

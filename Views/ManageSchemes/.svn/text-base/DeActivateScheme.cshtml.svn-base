@@ -1,0 +1,80 @@
+﻿@model VilaniMart.Models.RealEstateModel
+@{
+    ViewBag.Title = "DeActivateScheme";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>
+    DeActivateScheme</h2>
+<h3>
+    Are you sure you want to de-activate this?</h3>
+<fieldset>
+    <legend>RealEstateModel</legend>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.PropertyID)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.PropertyID)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.XMLFileName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.XMLFileName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeTitle)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeDescription)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeDescription)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeAddress)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeAddress)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeContact)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeContact)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperAddress)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperAddress)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeLocation)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeLocation)
+    </div>
+</fieldset>
+@using (Html.BeginForm())
+{
+    <p>
+        <input type="submit" value="De-Activate" />
+        |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

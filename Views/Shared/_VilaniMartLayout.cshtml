@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Residential Plots in Pune for sale , Residential Properties in Pune, 1 2 3 BHK
+        Flats for sale in Pune. - VilaniMart.com</title>
+    <meta name="description" content="@ViewBag.Description" />
+    <meta name="keywords" content="@ViewBag.Keywords" />
+    <link href="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Content/css")" rel="stylesheet" type="text/css" />
+    <link href="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Content/themes/base/css")" rel="stylesheet" type="text/css" />
+    <script src="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Scripts/js")"></script>
+    <link href="@Url.Content("~/Content/Styles/VilaniStyle.css")" rel="stylesheet" type="text/css" />
+    <script src="@Url.Content("~/Content/Scripts/chosen.jquery.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Scripts/s3Slider.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Scripts/BlockUI.js")" type="text/javascript"></script>
+    @*<meta name="viewport" content="width=device-width" />*@
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-39464321-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+        $(document).ajaxStart(function () {
+            ShowSpinner();
+        });
+        $(document).ajaxStop(function () {
+            HideSpinner();
+        });
+        function HideSpinner() {
+            $.unblockUI();
+        }
+        function ShowSpinner() {
+
+            $.blockUI(
+        {
+            message: $("#divSpinner"),
+            css: { top: '35%', left: '45%', width: '300px', height: '150px' },
+            centerY: true,
+            centerX: true,
+            ignoreIfBlocked: false
+        });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="content-wrapper">
+            <div class="float-left">
+             <a href="/Home/Index">
+                    <img src="@Url.Content("~/Content/Icons/logo.png")" alt="VilaniMart Logo" /></a>
+                @*@Html.ActionLink("your logo here.", "Index", "Home")*@
+            </div>
+        </div>
+    </header>
+    <div id="headertopmenu">
+    </div>
+    <div id="body">
+        @RenderSection("featured", required: false)
+        <section class="content-wrapper main-content clear-fix">
+            @RenderBody()
+        </section>
+        <div id="divSpinner" style="display: none;">
+            <img src="@Url.Content("~/Content/Icons/ajax-loader-bar.gif")" alt="Loading.. Please wait" />
+            <p>
+                Searching
+            </p>
+            <p>
+                <img src="../../Content/Icons/logo.png" alt="VilaniMart Logo" />
+            </p>
+            <p>
+                Search is simple !
+            </p>
+        </div>
+    </div>
+    <footer>
+        <div>
+            <div class="content-wrapper">
+                <div class="footer-section about-us">
+                    <ul id="social">
+                        <li>
+                            @Html.ActionLink("Contact us", "Index", "ContactUs")
+                        </li>
+                        <li>@Html.ActionLink("About Us", "AboutUs", "Home")</li>
+                        <li><a href="https://www.facebook.com/vilanimart" class="facebook social-link" target="_blank">
+                            Facebook</a> <a href="http://twitter.com/vilanimart" class="twitter social-link"
+                                target="_search">Twitter</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-section   project-urls">
+                        @{Html.RenderAction("FooterLocalAreaUrls");}
+                    </div>
+                    <div class="footer-section property-url">
+                        @{Html.RenderAction("FooterProjectsUrls");}
+                    </div>
+                    <div class="copyrights">
+                        <p>
+                            &copy; @DateTime.Now.Year - www.vilanimart.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

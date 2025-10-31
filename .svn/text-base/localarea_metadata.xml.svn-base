@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfLocalAreaData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <LocalAreaData>
+    <Key>1</Key>
+    <LocalAreaName>Bhosale nagar</LocalAreaName>
+    <FileName>bhosalenagar.xml</FileName>
+    <IsActive>true</IsActive>
+  </LocalAreaData>
+</ArrayOfLocalAreaData>

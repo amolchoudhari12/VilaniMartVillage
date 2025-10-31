@@ -1,0 +1,10 @@
+﻿@model IEnumerable<VilaniMartVillage.Models.SEOUrls>
+@using VilaniMartVillage.Other;
+<ul id="social">
+    @foreach (var item in Model)
+    {
+        <li>
+            @Html.ActionLink(item.UrlDisplayName, "../puneproperties/searcharea/", new { id = item.ID, property = item.SEOUrl.ToSeoUrl() }, new { @target = "blank" })
+        </li>
+    }
+</ul>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - My ASP.NET MVC Application</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link href="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Content/css")" rel="stylesheet" type="text/css" />
+    <link href="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Content/themes/base/css")" rel="stylesheet" type="text/css" />
+    <script src="@System.Web.Optimization.BundleTable.Bundles.ResolveBundleUrl("~/Scripts/js")"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8/jquery.min.js"></script>
+    <link href="../../Content/AnythingSlider/vilanistyle.css" rel="stylesheet" type="text/css" />
+    <link href="../../Content/AnythingSlider/anythingslider.css" rel="stylesheet" type="text/css" />
+    <script src="../../Content/AnythingSlider/jquery.anythingslider.js" type="text/javascript"></script>
+    <link href="../../Content/chosen/chosen.css" rel="stylesheet" type="text/css" />
+    <script src="../../Content/chosen/chosen.jquery.min.js" type="text/javascript"></script>
+    <link href="@Url.Content("~/Content/Styles/VilaniStyle.css")" rel="stylesheet" type="text/css" />
+    <script src="@Url.Content("~/Content/Scripts/chosen.jquery.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Scripts/s3Slider.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Scripts/BlockUI.js")" type="text/javascript"></script>
+    <!--[if IE 8]>
+<link rel="stylesheet" type="text/css" href="../../Content/AnythingSlider/iestyle.css" />
+<![endif]-->
+    <script type="text/javascript">
+        $(function () {
+            $('#slider1').anythingSlider({
+                expand: true,
+                autoPlay: true,
+                toggleArrows: false,
+                toggleControls: false,
+                resizeContents: true,
+                buildArrows: true,
+                buildNavigation: false,
+                buildStartStop: false,
+                autoPlay: true,
+                delay: 5000, autoPlayLocked: false, autoPlayDelayed: false ,allowRapidChange    : false,  
+            });
+            $("#LocalArea").chosen();
+        });
+	</script>
+</head>
+<body>
+    <header>
+        <div class="content-wrapper">
+            <div class="float-left">
+                <p class="site-title">@Html.ActionLink("your logo here.", "Index", "Home")</p>
+            </div>
+            <div class="float-right">
+                <section id="login">
+                    @Html.Partial("_LoginPartial")
+                </section>
+                <nav>
+                    <ul id="menu">
+                        <li>@Html.ActionLink("Home", "Index", "Home")</li>
+                        <li>@Html.ActionLink("About", "About", "Home")</li>
+                        <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div class="search-content  clear-fix">
+        <div id="wrapper1" style="height: 300px; width: 100%;">
+            <ul id="slider1">
+                <li>
+                    <img src="../../Content/AnythingSlider/slide1.JPG" alt=""></li>
+                <li>
+                    <img src="../../Content/AnythingSlider/slide2.png" alt=""></li>
+                <li>
+                    <img src="../../Content/AnythingSlider/slide3.JPG" alt=""></li>
+            </ul>
+        </div>
+    </div>
+    <div id="body">
+        <section class="content-wrapper main-content clear-fix">
+          
+            @RenderBody()
+        </section>
+    </div>
+    <footer>
+        <div class="content-wrapper">
+            <div class="float-left">
+                <p>
+                    &copy; @DateTime.Now.Year - My ASP.NET MVC Application</p>
+            </div>
+            <div class="float-right">
+                <ul id="social">
+                    <li><a href="http://facebook.com" class="facebook">Facebook</a></li>
+                    <li><a href="http://twitter.com" class="twitter">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿@{
+    ViewBag.Title = "Aboutus";
+    Layout = "~/Views/Shared/_VilaniMartLayout.cshtml";
+}
+<h1>
+    VilaniMart - Plots and apartments in pune</h1>
+<h2>
+    <img src="@Url.Content("~/Content/Images/why-vilanimart.png")" alt="about vilanimart" />
+</h2>

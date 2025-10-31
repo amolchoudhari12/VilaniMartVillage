@@ -1,0 +1,165 @@
+﻿.new-home-search
+{
+    width: 300px;
+    height: 50px !important;
+}
+.slider_containerWrapper
+{
+    float: left;
+    width: 100%;
+    position: relative;
+    top: -1px;
+    z-index: 1;
+}
+.search-content
+{
+    width: 100%;
+    float: left;
+    height: 300px;
+    position: relative;
+}
+.search-content .search-box-center-bg
+{
+    background: url("/images/new_home/transparent_panel.png") repeat scroll 0 0 transparent;
+    float: left;
+    left: 10%;
+    padding: 5px 10px;
+    position: absolute;
+    top: 5%;
+    width: 350px;
+    z-index: 10;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid #CCC;
+}
+#search-box
+{
+    height: 100%;
+    z-index: 160;
+    position: absolute;
+    top: 0;
+    height: 300px;
+    width: 100%;
+    padding-top: 140px;
+    text-shadow: 0 0 15px rgba(0,0,0,0.6),0 -1px 1px rgba(0,0,0,0.6);
+}
+
+h1, h2, h3, h4, h5, h6
+{
+    margin: 3px 0;
+    font-weight: bold;
+    color: #fff;
+    text-rendering: optimizelegibility;
+}
+
+.search-area h1
+{
+    font-size: 48px;
+    margin-bottom: 8px;
+    text-shadow: -1px -1px 13px rgba(0, 0, 0, 1);
+}
+.search-area
+{
+    text-shadow: 0 0 15px rgba(0,0,0,0.6),0 -1px 1px rgba(0,0,0,0.6);
+}
+.search-area .input-wrapper
+{
+    margin-right: 4px;
+    position: relative;
+    float: left;
+}
+.search-area form
+{
+    line-height: 1.2;
+}
+#location
+{
+    width: 350px;
+}
+
+#search-box input[type=text], input[type=search], input[type=password]
+{
+    padding: 0;
+    font-size: 18px;
+    background-color: #f8f8f8;
+    border: 1px solid #4197ee;
+    text-indent: 5px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-radius: 8px;
+    -webkit-box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    -moz-box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.2),1px 1px 0 rgba(255,255,255,0.3);
+    -webkit-transition: all .2s ease-in-out 0s;
+    -moz-transition: all .2s ease-in-out 0s;
+    -ms-transition: all .2s ease-in-out 0s;
+    transition: all .2s ease-in-out 0s;
+    height: 35px;
+}
+#search-box button.submit
+{
+    position: relative;
+    width: 104px;
+    height: 0;
+    margin: 0;
+    padding: 47px 0 0;
+    overflow: hidden;
+}
+
+.btn
+{
+    font-weight: bold;
+    display: inline-block;
+    padding: 0.4em 1.2em;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: "Helvetica Neue" ,Helvetica,Arial,sans-serif;
+    vertical-align: middle;
+    margin-bottom: 0;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    -webkit-box-shadow: inset 0 0 0.2em rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.2),0 0 0 #000;
+    box-shadow: inset 0 0 0.2em rgba(255,255,255,0.2),0 1px 2px rgba(0,0,0,0.2),0 0 0 #000;
+    background-color: #018fe1;
+    background-image: -webkit-linear-gradient(top, #00aeff 0%,#018fe1 100%);
+    background-image: -moz-linear-gradient(top, #00aeff 0%,#018fe1 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff00aeff', endColorstr='#ff018fe1', GradientType=0);
+    border: 1px solid rgba(0,0,0,0.2);
+    border-color: #0195eb #0083c7 #0175b8 #0083c7;
+    font-size: 12px;
+    line-height: 16px;
+    color: #fff;
+    text-shadow: 0 -1px 0px rgba(0,0,0,0.2);
+}
+
+.search-button
+{
+    -moz-box-shadow: inset 0px 1px 8px 0px #cae3fc;
+    -webkit-box-shadow: inset 0px 1px 8px 0px #cae3fc;
+    box-shadow: inset 0px 1px 8px 0px #cae3fc;
+    background-color: #79bbff;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    border: 1px solid #469df5;
+    display: inline-block;
+    color: #ffffff;
+    font-family: arial;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 10px 25px;
+    text-decoration: none;
+    text-shadow: 1px 1px 0px #287ace;
+}
+.search-button:hover
+{
+    background-color: #4197ee;
+}
+.search-button:active
+{
+    position: relative;
+    top: 1px;
+}

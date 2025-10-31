@@ -1,0 +1,422 @@
+﻿@model VilaniMart.Models.RealEstateModel
+<link rel="stylesheet" type="text/css" href="../../Content/Styles/jquery.fancybox.css" />
+<script src="../../Content/Scripts/jquery.fancybox.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(function () {
+        $(".fancybox").fancybox();
+        $("#s3slider").s3Slider({
+            timeOut: 4000
+        });
+    });
+ 
+</script>
+@Html.Hidden("isReadOnly", true)
+<div class="property-details">
+    <h1 class="header">
+        @Html.DisplayFor(model => model.SchemeName) : <span class="subheader">@Html.DisplayFor(model => model.HeaderTitle)
+        </span>
+    </h1>
+    <div class="cover-details">
+        <div id="project-cover-image" class="cover poster">
+            <div id="s3slider">
+                <ul id="s3sliderContent">
+                    <li class="s3sliderImage">
+                        <img src="@Model.CoverImage"  class="home-image" alt="@Model.SchemeName"/>
+                        <span>@Model.SchemeName</span> </li>
+                    <li class="s3sliderImage">
+                        <img src="@Model.Image1" class="home-image"   alt="@Model.SchemeName"/>
+                        <span>@Model.SchemeTitle</span> </li>
+                    @{if (!String.IsNullOrEmpty(@Model.Image2))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image2" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Price: @Model.PriceRange</span> </li>    
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image3))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image3" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Area: @Model.AreaRange</span> </li>    
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image4))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image4" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                    @*   @{if (!String.IsNullOrEmpty(@Model.Image5))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image5" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Possession: @Model.Possestion</span> </li>    
+                      }
+                    }*@
+                    <div class="clear s3sliderImage">
+                    </div>
+                </ul>
+            </div>
+            @*<img src="@Model.CoverImage" title="@Model.SchemeTitle" alt="@Model.SchemeName" width="650" height="288"/>*@
+        </div>
+        <div class="project-address poster ">
+            <div id="property-address" style="float: left;">
+                <table>
+                    <tr>
+                        <td colspan="2">
+                            <h2 class="alignCenter scheme-name">
+                                @Html.DisplayFor(model => model.SchemeName)</h2>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <h3 class="alignCenter">
+                                @Html.DisplayFor(model => model.SchemeAddress)
+                                <br />
+                            </h3>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h4 class="alignCenter">
+                                <b><i>Call: </i></b>
+                                @if (!String.IsNullOrEmpty(@Model.SchemeContact))
+                                {
+                                    @Model.SchemeContact
+                                }
+                                else
+                                {
+                                    @Model.DeveloperContactNos
+                                }
+                            </h4>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <h5>
+                                <b><i>Email: </i></b>
+                                @if (!String.IsNullOrEmpty(@Model.SchemeEmail))
+                                {
+                                    @Model.SchemeEmail
+                                }
+                                else
+                                {
+                                    @Model.DeveloperEmail
+                                }</h5>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <h5>
+                                <b><i>Website: </i></b>
+                                @{string webAddress = Model.DeveloperWebsite;
+                                  if (!String.IsNullOrEmpty(@Model.SchemeWebSite))
+                                  {
+                                      webAddress = Model.SchemeWebSite;
+                                  }
+                                  else
+                                  {
+                                      webAddress = Model.DeveloperWebsite;
+                                  }}
+                                <a href="@webAddress" >@webAddress</a>
+                            </h5>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="overview poster">
+        <table width="100%">
+            <tr>
+                <td class="tableCell1" colspan="2" style="text-align: center;">
+                    <b>Scheme overview</b>
+                </td>
+                <td class="tableCell3" colspan="2" style="text-align: center;">
+                    <b>Developer details</b>
+                </td>
+            </tr>
+            <tr>
+                <td class="tableCell1">
+                    <b>Location:</b>
+                </td>
+                <td class="tableCell2">
+                    <span>@Model.LocalAreaName </span>
+                </td>
+                <td class="tableCell3">
+                    <b>Name:</b>
+                </td>
+                <td class="tableCell4">
+                    @Html.DisplayFor(model => model.DeveloperName)
+                </td>
+            </tr>
+            <tr>
+                @if (Model.PropertyType + 1 != 4)
+                {
+                    <td class="tableCell1">
+                        <b>Bedrooms:</b>
+                    </td>
+                    <td class="tableCell2">
+                        <span>@Model.Bedrooms</span>
+                    </td>
+                }
+                else
+                {
+                    <td class="tableCell1">
+                        <b>Plotting Types:</b>
+                    </td>
+                    <td class="tableCell2">
+                        <span>@Model.PlotTypeDesc</span>
+                    </td>
+                }
+                <td class="tableCell3">
+                    <b>Address:</b>
+                </td>
+                <td class="tableCell4">
+                    @Html.DisplayFor(model => model.DeveloperAddress)
+                </td>
+            </tr>
+            <tr>
+                <td class="tableCell1">
+                    <b>Area Range:</b>
+                </td>
+                <td class="tableCell2">
+                    <span>@Model.AreaRange </span>
+                </td>
+                <td class="tableCell3">
+                    <b>Contact:</b>
+                </td>
+                <td class="tableCell4">
+                    @Html.DisplayFor(model => model.DeveloperContactNos)
+                </td>
+            </tr>
+            <tr>
+                <td class="tableCell1">
+                    <b>Price range:</b>
+                </td>
+                <td class="tableCell2">
+                    <span>@Model.PriceRange/-</span>
+                </td>
+                <td class="tableCell3">
+                    <b>Email:</b>
+                </td>
+                <td class="tableCell4">
+                    @Html.DisplayFor(model => model.DeveloperEmail)
+                </td>
+            </tr>
+            <tr>
+                <td class="tableCell1">
+                    <b>Possession:</b>
+                </td>
+                <td class="tableCell2">
+                    <span>@Model.Possession</span>
+                </td>
+                <td class="tableCell3">
+                    <b>Web: </b>
+                </td>
+                <td class="tableCell4">
+                    @Html.DisplayFor(model => model.DeveloperWebsite) - <a href="#" onclick="ShowDeveloperDetails()">
+                        Details </a>
+                    <div id="DevDetailsDailog" style="display: none;">
+                        @Html.DisplayFor(model => model.DeveloperDetails);
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="property-details">
+        <div id="container">
+            <div class="property-details-item poster property-preview-item pitem">
+                <div class="head-border">
+                </div>
+                <div class="header-block" id="">
+                    <h3>
+                        Project Overview
+                    </h3>
+                </div>
+                <div class="desc">
+                    <p>@Html.DisplayFor(model => model.SchemeDescription)</p>
+                </div>
+            </div>
+            @* loop section *@
+            @foreach (var item in Model.ListOfAdditionalDetails)
+            { 
+                <div class="property-details-item poster property-preview-item pitem">
+                    <div class="head-border">
+                    </div>
+                    <div class="header-block">
+                        <h3>
+                            @item.Value</h3>
+                    </div>
+                    <div class="desc">
+                        <ul>
+                            @foreach (var child in item.ListOfChilds)
+                            {
+                                <li>@child.Value</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+            @* loop section *@
+            <div class="property-details-item poster property-preview-item pitem">
+                <div class="head-border">
+                </div>
+                <div class="header-block" id="ts__poster_listings_header">
+                    <h3>
+                        About developer</h3>
+                </div>
+                <div class="desc">
+                    <p>@Html.DisplayFor(model => model.DeveloperDetails)</p>
+                </div>
+            </div>
+            <div class="property-details-item poster property-preview-item pitem">
+                <div class="head-border">
+                </div>
+                <div class="header-block" id="">
+                    <h3>
+                        Gallary</h3>
+                </div>
+                <div class="desc">
+                    @{if (!String.IsNullOrEmpty(@Model.Image1))
+                      {
+                        <div class="gallery-image">
+                            <a class="fancybox" rel="group" href="@Model.Image1" title="@Model.SchemeName">
+                                <img src="@Model.Image1" alt="" height="80" width="260"/></a>
+                        </div>
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image2))
+                      {
+                        <div class="gallery-image">
+                            <a class="fancybox" rel="group" href="@Model.Image2" title="@Model.SchemeName">
+                                <img src="@Model.Image2" alt="" height="80" width="260"/></a>
+                        </div>
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image3))
+                      {
+                        <div class="gallery-image">
+                            <a class="fancybox" rel="group" href="@Model.Image3" title="@Model.SchemeName">
+                                <img src="@Model.Image3" alt="" height="80" width="260"/></a>
+                        </div>
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image4))
+                      {
+                        <div class="gallery-image">
+                            <a class="fancybox" rel="group" href="@Model.Image4" title="@Model.SchemeName">
+                                <img src="@Model.Image4" alt="" height="80" width="260"/></a>
+                        </div>
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image5))
+                      {
+                        <div class="gallery-image">
+                            <a class="fancybox" rel="group" href="@Model.Image5" title="@Model.SchemeName">
+                                <img src="@Model.Image5" alt="" height="80" width="260"/></a>
+                        </div>
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image6))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image6" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image7))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image7" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image8))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image8" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                    @{if (!String.IsNullOrEmpty(@Model.Image9))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image9" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                      @{if (!String.IsNullOrEmpty(@Model.Image10))
+                      {
+                        <li class="s3sliderImage">
+                            <img src="@Model.Image10" class="home-image"   alt="@Model.SchemeName"/>
+                            <span>Location: @Model.LocalAreaName</span> </li>    
+                      }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style type="text/css">
+    .head-border
+    {
+        position: relative;
+        top: 12px;
+        left: 11px;
+        height: 2px;
+        background: #2D89EF;
+        width: 97%;
+    }
+    .header-block
+    {
+        height: 90%;
+        width: 25%;
+    }
+    .pitem
+    {
+        width: 98%;
+    }
+    .desc
+    {
+        width: 75%;
+        float: left;
+        margin-top: 10px;
+    }
+    .property-details-item h3
+    {
+        border: 1px solid #CCCCCC;
+        color: white;
+        height: auto;
+        min-height: 80px;
+        letter-spacing: 0.01em;
+        margin-left: 0px;
+        margin-top: 5px;
+        padding: 10px;
+        line-height: 1.2em;
+        float: left;
+        vertical-align: middle;
+        margin: 10px;
+    }
+    .property-details-item
+    {
+        float: left;
+        margin: 2px 0px;
+        padding: 5px;
+    }
+    .similart-properties
+    {
+        float: left;
+        margin: 5px 0px;
+        width: 49%;
+    }
+    .similart-properties ul#social li a
+    {
+        color: #444;
+    }
+</style>

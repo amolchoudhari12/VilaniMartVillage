@@ -1,0 +1,81 @@
+﻿@model VilaniMart.Areas.Home.Models.RequirementModel
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+<script type="text/javascript">
+
+    function ShowLoading() {
+        $("#loadingImage").html("<img src='../../Content/Icons/ajax-loader.gif'>");
+    }
+
+    function OnSuccess(data) {
+
+        $("#btnSave").hide();
+        $("#loadingImage").html(data.Message);
+    }
+  
+
+</script>
+
+@using (Ajax.BeginForm("AddRequirement", "Requirement", new AjaxOptions { OnSuccess = "OnSuccess", OnBegin = "ShowLoading" }))
+{
+    @Html.ValidationSummary(true)
+    <fieldset>
+        <span class="thank-you">Thanks you for Searching.. We Request you to put your Requirement
+            !</span> <legend>RequirementModel</legend>
+        <div class="editor-label">
+            Local area
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.LocalAreaName)
+            @Html.ValidationMessageFor(model => model.LocalAreaName)
+            <span class="ui_error" style="display: none;" name="LocalAreaName_Error" id="LocalAreaName_Error">
+            </span>
+        </div>
+        <div class="editor-label">
+            Requirement
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.RequirementText)
+            @Html.ValidationMessageFor(model => model.RequirementText)
+        </div>
+        <div class="editor-label">
+            Email
+        </div>
+        <div class="editor-field">
+            @Html.EditorFor(model => model.Email)
+            @Html.ValidationMessageFor(model => model.Email)
+        </div>
+        <div class="editor-label">
+            Property type
+        </div>
+        <div class="editor-field">
+            @* @Html.EditorFor(model => model.PropertyType)*@
+            <select name="PropertyType" id="PropertyType" class="input-select" style="width: 33%;
+                height: 39px; font-size: 20px">
+                <option value="Apartment">Apartment/Flat</option>
+                <option value="Bungalow">Bungalow/Villa</option>
+                <option value="Plot">Plot/Land</option>
+                <option value="1 RK">1 RK</option>
+                <option value="Farm House">Farm House</option>
+                <option value="Row House">Row House</option>
+                <option value="Pent House">Pent House</option>
+            </select>
+            @Html.ValidationMessageFor(model => model.PropertyType)
+        </div>
+        @if (ViewBag.Added == "1")
+        {
+            <h2>
+                @ViewBag.Message
+            </h2>
+        }
+        else
+        {
+            <br />
+            <div class="editor-field">
+                <input id="btnSave" class="button" type="submit" value="Post Requirement" onclick="SaveRequirement()" />
+                <div id="loadingImage">
+                </div>
+            </div>
+        }
+    </fieldset>
+}

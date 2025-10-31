@@ -1,0 +1,91 @@
+﻿@model IEnumerable<VilaniMart.Models.RealEstateModel>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<script>
+    $(document).ready(function () {
+        $('#schemeList').dataTable({
+            "bScrollCollapse": false,
+            "language": {
+                "sEmptyTable": "No Property Scheme Exists"
+            }
+        });
+
+    });
+</script>
+<h2>
+    Deactivated Schems</h2>
+<p>
+    <h4 style="color: Orange">@TempData["Message"]</h4>
+</p>
+<div class="table-list" style="margin-top: 5px; width: 99.2% !important;">
+    <div id="xmlParentNodesDIV" class="dataTables_wrapper">
+        <table id="schemeList" cellpadding="2" border="0px">
+            <thead>
+                <tr>
+                    <th width="10%" aling="center">
+                    </th>
+                    <th width="10%" aling="center">
+                    </th>
+                    <th width="20%" aling="center">
+                    </th>
+                    <th width="20%" aling="center">
+                    </th>
+                    <th width="20%" aling="center">
+                    </th>
+                    <th width="10%" aling="center">
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SchemeName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DeveloperName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SchemeAddress)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SchemeContact)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SchemeLocation)
+                    </th>
+                    <th>
+                        Actions
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    if (item.IsActive == true) { continue; }
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.XMLFileName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SchemeName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DeveloperName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SchemeContact)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SchemeLocation)
+                        </td>
+                        <td>
+                            <a href="ActivateScheme/@item.PropertyID" title="Activate">
+                                <img src="../../../../Images/Thumb-Up-icon.png" alt="HTML tutorial"></a> @*   @Html.ActionLink("Edit Scheme", "EditSchemeDetails", new { id = item.PropertyID })
+                     
+                            @Html.ActionLink("Activate", "ActivateScheme", new { id = item.PropertyID })*@
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>

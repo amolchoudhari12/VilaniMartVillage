@@ -1,0 +1,146 @@
+﻿@model VilaniMart.Models.RealEstateModel
+@{
+    ViewBag.Title = "ActivateScheme";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>
+    ActivateScheme</h2>
+<h3>
+    Are you sure you want to ACtivate this?</h3>
+<fieldset>
+    <legend>RealEstateModel</legend>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.PropertyID)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.PropertyID)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.XMLFileName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.XMLFileName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeTitle)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeTitle)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeDescription)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeDescription)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeAddress)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeAddress)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeContact)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeContact)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperName)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperName)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperAddress)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperAddress)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperContactNos)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperContactNos)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperWebsite)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperWebsite)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperEmail)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperEmail)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.DeveloperDetails)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.DeveloperDetails)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.CoverImage)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.CoverImage)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Image1)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Image1)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Image2)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Image2)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Image3)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Image3)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Image4)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Image4)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.Image5)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.Image5)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.SchemeLocation)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.SchemeLocation)
+    </div>
+    <div class="display-label">
+        @Html.DisplayNameFor(model => model.IsActive)
+    </div>
+    <div class="display-field">
+        @Html.DisplayFor(model => model.IsActive)
+    </div>
+</fieldset>
+@using (Html.BeginForm())
+{
+    <p>
+        <input type="submit" value="Activate" />
+        |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+}

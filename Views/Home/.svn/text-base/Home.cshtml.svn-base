@@ -1,0 +1,55 @@
+﻿@model VilaniMart.Areas.Home.Models.HomeModel
+@using VilaniMartVillage.Other;
+@{
+    Layout = "~/Views/Shared/_NewLayout.cshtml";
+}
+<script src="@Url.Content("~/Content/Scripts/properyloader.js")" type="text/javascript"></script>
+<script type="text/javascript">
+    $(function () {
+        //        $("#s3slider").s3Slider({
+        //            timeOut: 4000
+        //        });
+        $("#btnSearch").focus();
+    });
+
+   
+
+</script>
+@{
+    SelectList da = (SelectList)@ViewData[VilaniMart.Constants.LOCALAREA];
+}
+<div>
+    <div id="search-box">
+        <div class="container">
+            <div class="container-background">
+                <h1>
+                    Find a property in Pune.</h1>
+                <h2>
+                    Plots for sale in 100 location around Pune city.</h2>
+                <form action="" id="search_form" class="custom show-search-options position-left">
+                <div class="input-wrapper">
+                    @* <input type="text" class="location" autocomplete="off" id="location" name="location"
+                        placeholder="Where do you want to buy property?">*@
+                    <table>
+                        <tr>
+                            <td style="width: 300px;">@Html.DropDownList("LocalArea", @da, "Select Local area", new { @class = "new-home-search" })
+                            </td>
+                            <td>
+                                <button type="submit" class="search-button" id="submit_location">
+                                    <i class="icon icon-search"></i>Search
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @*  <h1 class="header">
+        Search Properties in Pune:</h1>
+    <span id="DivSearch" onclick="SearchPropertyResult()">Search</span>*@
+</div>
+<div id="ResultPage">
+    @{Html.RenderAction("PropertyResults", "Home", new { id = 0 });}
+</div>

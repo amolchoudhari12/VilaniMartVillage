@@ -1,0 +1,12 @@
+﻿@model VilaniMart.Models.PropertyPreviewSummary
+@Html.Partial("BloggerView", Model)
+<script type="text/javascript">
+    function GetBlogHtml() {
+        var propertyId = $("#PropertyId").val();
+        $.get("/ManageSchemes/BloggerViewPartial/", { "id": propertyId }, function (data) {
+            $("#blog-html").val(data);
+        });
+    }
+</script>
+<input type="button" value="Load html " onclick="GetBlogHtml()" />
+<textarea id="blog-html" cols="100" rows="20"></textarea>
