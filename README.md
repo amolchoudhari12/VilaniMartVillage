@@ -1,4 +1,4 @@
-# VilaniMart Dynamic Websites
+# Dynamic Websites Generator
 
 This project enables a single MVC-based host application to dynamically serve **distinct websites** for multiple “builders” (tenants). Depending on the incoming request (host name or builder identifier), the app loads builder-specific content from a common database and renders a fully customised website for each builder — while maintaining a single code-base and deployment.
 
