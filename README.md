@@ -61,4 +61,4 @@ This pattern eliminates the need to spin up multiple web-apps for each builder. 
 
 ## 👨‍💻 Author
 
-Developed by **Amol** — showcasing a practical implementation of multi-tenant MVC architecture with dynamic host-name routing and content-driven websites.
+Developed by **Amol** & **Pramod** — showcasing a practical implementation of multi-tenant MVC architecture with dynamic host-name routing and content-driven websites.
