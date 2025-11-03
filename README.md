@@ -57,6 +57,11 @@ VilaniMart-Dynamic-Websites/
 
 This pattern eliminates the need to spin up multiple web-apps for each builder. It supports rapid onboarding of new builders, centralises maintenance and deployments, and gives each builder a custom-branded site with dynamic content — all while sharing one scalable infrastructure.
 
+## 🏁 License
+
+This project is open for **learning and internal reference**.  
+For commercial or enterprise reuse, please provide author attribution.
+
 ---
 
 ## 👨‍💻 Author
